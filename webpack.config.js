@@ -6,7 +6,6 @@ module.exports = {
   entry: './src/index.js',
   output: {
     path: path.join(__dirname, '/dist'),
-    filename: 'main.js',
     filename: '[name].[contenthash].js',
   },
   module: {
@@ -17,15 +16,6 @@ module.exports = {
         use: {
           loader: "babel-loader"
         }
-      },
-      {
-        test: /\.html$/,
-        use: [
-          {
-            loader: "html-loader",
-            options: { minimize: true }
-          }
-        ]
       },
       {
         test: /\.css$/,
